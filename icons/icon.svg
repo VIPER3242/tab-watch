@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="TabWatch owl logo">
+  <defs>
+    <!-- Subtle radial highlight for the body -->
+    <radialGradient id="bodyGrad" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#223459"/>
+      <stop offset="100%" stop-color="#1A2B4C"/>
+    </radialGradient>
+    <radialGradient id="eyeGrad" cx="40%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#FF8A8A"/>
+      <stop offset="100%" stop-color="#FF6B6B"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ear tufts -->
+  <path d="M28 14 L47 42 L17 36 Z" fill="#1A2B4C"/>
+  <path d="M100 14 L81 42 L111 36 Z" fill="#1A2B4C"/>
+
+  <!-- Owl body (rounded silhouette) -->
+  <path d="M64 9 C39 9 21 31 21 62 C21 90 38 119 64 119 C90 119 107 90 107 62 C107 31 89 9 64 9 Z" fill="url(#bodyGrad)"/>
+
+  <!-- Soft belly accent -->
+  <path d="M64 70 C50 70 41 84 41 100 C41 112 51 119 64 119 C77 119 87 112 87 100 C87 84 78 70 64 70 Z" fill="#1A2B4C" opacity="0.0"/>
+
+  <!-- Left eye: stylized browser tab (coral), overlapping the right eye -->
+  <path d="M19 78 L19 55 A11 11 0 0 1 30 44 L56 44 A11 11 0 0 1 67 55 L67 78 Z"
+        fill="url(#eyeGrad)" stroke="#1A2B4C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Right eye: stylized browser tab (coral), overlapping the left eye -->
+  <path d="M61 78 L61 55 A11 11 0 0 1 72 44 L98 44 A11 11 0 0 1 109 55 L109 78 Z"
+        fill="url(#eyeGrad)" stroke="#1A2B4C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- A thin seam between the two overlapping tabs so both shapes read clearly -->
+  <line x1="64" y1="46" x2="64" y2="77" stroke="#1A2B4C" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Pupils -->
+  <circle cx="43" cy="61" r="7.5" fill="#1A2B4C"/>
+  <circle cx="86" cy="61" r="7.5" fill="#1A2B4C"/>
+  <!-- Catchlights -->
+  <circle cx="40.5" cy="58" r="2.4" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="83.5" cy="58" r="2.4" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Beak -->
+  <path d="M58 81 L70 81 L64 93 Z" fill="#FF6B6B"/>
+  <path d="M58 81 L70 81 L64 93 Z" fill="none" stroke="#1A2B4C" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Tiny claw/feet accents for character -->
+  <path d="M56 117 L52 124 M60 117 L60 125 M64 117 L64 125 M68 117 L68 125 M72 117 L76 124"
+        stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

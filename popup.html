@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabWatch</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="icons/icon.svg" alt="" width="22" height="22" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">TabWatch</span>
+            <span class="brand-tag">Focus, tracked.</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="tab active" data-tab="today" role="tab" aria-selected="true">Today</button>
+        <button class="tab" data-tab="week" role="tab" aria-selected="false">Week</button>
+        <button class="tab" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+      </nav>
+
+      <!-- Panels -->
+      <main class="panels">
+        <!-- TODAY -->
+        <section class="panel active" data-panel="today" role="tabpanel">
+          <div class="hero-card">
+            <div class="hero-label">
+              <span class="hero-pulse" aria-hidden="true"></span>
+              Tracked today
+            </div>
+            <div class="hero-time" id="todayTotal">0s</div>
+            <div class="hero-sub">
+              <span id="todayDate"></span>
+              <span class="dot-sep">·</span>
+              <span id="todayDomainCount">0 sites</span>
+            </div>
+          </div>
+
+          <!-- Productivity score card -->
+          <div class="score-card" id="scoreCard" aria-hidden="true">
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 64 64">
+                <circle class="score-track" cx="32" cy="32" r="26" />
+                <circle class="score-fill" cx="32" cy="32" r="26" id="scoreRing" />
+              </svg>
+              <div class="score-center">
+                <span class="score-num" id="scoreNum">0</span>
+                <span class="score-unit">score</span>
+              </div>
+            </div>
+            <div class="score-body">
+              <div class="score-head">
+                <span class="score-label">Focus today</span>
+                <span class="score-badge" id="scoreBadge">Steady</span>
+              </div>
+              <div class="score-stats">
+                <div class="score-stat">
+                  <span class="score-stat-label">Focused</span>
+                  <span class="score-stat-value score-stat-focused" id="scoreFocused">0s</span>
+                </div>
+                <div class="score-stat">
+                  <span class="score-stat-label">Distracted</span>
+                  <span class="score-stat-value score-stat-distracted" id="scoreDistracted">0s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Focus session (Pomodoro) -->
+          <div id="focusSessionWrap"></div>
+
+          <!-- Approaching-limit banner -->
+          <div id="approachingBannerWrap"></div>
+
+
+          <div class="section-head">
+            <h3>Top sites</h3>
+            <span class="section-sub" id="activeNow"></span>
+          </div>
+          <div class="top-list" id="topList">
+            <div class="empty">No tracked sites yet today.</div>
+          </div>
+
+          <div class="section-head">
+            <h3>All domains</h3>
+            <span class="section-sub" id="domainCount"></span>
+          </div>
+          <div class="domain-list" id="domainList">
+            <div class="empty">Your browsing will appear here.</div>
+          </div>
+        </section>
+
+        <!-- WEEK -->
+        <section class="panel" data-panel="week" role="tabpanel" hidden>
+          <div class="hero-card hero-card--week">
+            <div class="hero-label">Last 7 days</div>
+            <div class="hero-time" id="weekTotal">0s</div>
+            <div class="hero-sub">
+              <span id="weekAvg"></span> daily average
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <span>Weekly breakdown</span>
+              <span class="chart-unit">time / day</span>
+            </div>
+            <div class="chart" id="weekChart" role="img" aria-label="Weekly tracked time chart"></div>
+            <div class="chart-axis" id="weekAxis"></div>
+          </div>
+
+          <div class="section-head">
+            <h3>Top sites this week</h3>
+          </div>
+          <div class="domain-list" id="weekTopList">
+            <div class="empty">No data yet this week.</div>
+          </div>
+
+          <!-- Hourly heatmap -->
+          <div class="heatmap-card">
+            <div class="heatmap-head">
+              <span>Today by hour</span>
+              <span class="heatmap-peak" id="heatmapPeak">peak —</span>
+            </div>
+            <div class="heatmap" id="heatmap" role="img" aria-label="Today's activity by hour"></div>
+            <div class="heatmap-axis">
+              <span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>
+            </div>
+          </div>
+
+          <!-- Focus score history (last 7 days) -->
+          <div class="score-history-card">
+            <div class="score-history-head">
+              <span>Focus score history</span>
+              <span class="score-history-avg" id="scoreHistoryAvg">avg 0</span>
+            </div>
+            <div class="score-history-bars" id="scoreHistoryBars"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="panel" data-panel="settings" role="tabpanel" hidden>
+          <div class="setting-group">
+            <label class="setting-row">
+              <span class="setting-label">Theme</span>
+              <select id="themeSelect" class="select">
+                <option value="auto">Auto</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span class="setting-label">Idle timeout</span>
+              <div class="stepper">
+                <button class="step-btn" id="idleDown" aria-label="Decrease idle timeout">−</button>
+                <span id="idleValue" class="step-value">60s</span>
+                <button class="step-btn" id="idleUp" aria-label="Increase idle timeout">+</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="section-head section-head--settings">
+            <h3>Blocked sites</h3>
+            <span class="count-pill" id="blockedCount">0</span>
+          </div>
+          <form class="add-row" id="blockForm" autocomplete="off">
+            <input class="input" id="blockInput" placeholder="e.g. reddit.com" />
+            <button class="btn btn-primary btn-sm" type="submit">Add</button>
+          </form>
+          <div class="chip-list" id="blockedList">
+            <div class="empty">No blocked sites. Add one above.</div>
+          </div>
+
+          <div class="section-head section-head--settings">
+            <h3>Daily time limits</h3>
+            <span class="count-pill" id="limitCount">0</span>
+          </div>
+          <form class="add-row add-row--2col" id="limitForm" autocomplete="off">
+            <input class="input input--domain" id="limitDomainInput" placeholder="youtube.com" />
+            <input class="input input--min" id="limitMinInput" type="number" min="1" step="1" placeholder="min" />
+            <button class="btn btn-primary btn-sm" type="submit">Set</button>
+          </form>
+          <div class="limit-list" id="limitList">
+            <div class="empty">No time limits set. Add one above.</div>
+          </div>
+
+          <div class="danger-zone">
+            <button class="btn btn-ghost btn-block" id="resetToday">
+              Reset today's tracked time
+            </button>
+            <button class="btn btn-ghost btn-block" id="resetAll">
+              Clear all TabWatch data
+            </button>
+          </div>
+
+          <!-- Data export / import -->
+          <div class="section-head section-head--settings">
+            <h3>Data</h3>
+            <span class="section-sub">on-device</span>
+          </div>
+          <div class="data-row">
+            <button class="btn btn-ghost btn-block" id="exportBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M12 15V3" />
+              </svg>
+              Export JSON
+            </button>
+            <button class="btn btn-ghost btn-block" id="importBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M17 8l-5-5-5 5" />
+                <path d="M12 3v12" />
+              </svg>
+              Import JSON
+            </button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+          </div>
+          <div class="data-toast" id="dataToast" hidden></div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span class="footer-status" id="footerStatus">Tracking active</span>
+        <span class="dot-sep">·</span>
+        <a href="#" id="optionsLink" class="footer-link">Options</a>
+        <span class="dot-sep">·</span>
+        <span class="footer-version">TabWatch v1.2</span>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

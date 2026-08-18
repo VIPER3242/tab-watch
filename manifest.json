@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TabWatch",
+  "version": "1.3.2",
+  "description": "Track time spent on websites, view a clean weekly dashboard with a focus score, hourly heatmap, day-of-week pattern analysis, achievements, category manager, weekly recap, 30-day usage trends, and focus score history. Run focus sessions (Pomodoro), block distracting sites, and set daily time limits.",
+  "permissions": ["storage", "tabs", "activeTab", "alarms", "webNavigation", "idle", "notifications"],
+  "host_permissions": ["https://www.google.com/s2/favicons*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabWatch — open dashboard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.css", "blocked.js", "icons/icon.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

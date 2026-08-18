@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blocked by TabWatch</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="card">
+        <div class="logo" aria-hidden="true">
+          <img src="icons/icon.svg" alt="" width="96" height="96" />
+        </div>
+
+        <div class="badge" id="reasonBadge">Blocked</div>
+
+        <h1 class="title">This site is blocked by TabWatch</h1>
+        <p class="subtitle" id="subtitle">
+          You asked TabWatch to keep you away from here. Stay focused — you've got this.
+        </p>
+
+        <div class="domain-pill" id="domainPill" hidden>
+          <span class="dot"></span>
+          <span id="domainText"></span>
+        </div>
+
+        <div class="limit-card" id="limitCard" hidden>
+          <div class="limit-row">
+            <span class="limit-label">Time used today</span>
+            <span class="limit-value" id="usedValue">0s</span>
+          </div>
+          <div class="limit-row">
+            <span class="limit-label">Daily limit</span>
+            <span class="limit-value" id="limitValue">0s</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="unblockBtn" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="10" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+            </svg>
+            <span id="unblockLabel">Unblock this site</span>
+          </button>
+
+          <button class="btn btn-secondary" id="extendBtn" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v2" />
+              <path d="M12 17v2" />
+              <path d="M5 12h2" />
+              <path d="M17 12h2" />
+              <circle cx="12" cy="12" r="5" />
+            </svg>
+            <span id="extendLabel">Reset today's limit</span>
+          </button>
+
+          <a class="btn btn-ghost" id="goBack" href="#">Go back</a>
+        </div>
+
+        <p class="footer-note" id="footerNote"></p>
+      </div>
+    </main>
+
+    <script type="module" src="blocked.js"></script>
+  </body>
+</html>
